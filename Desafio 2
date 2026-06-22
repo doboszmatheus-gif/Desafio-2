@@ -1,0 +1,50 @@
+def exibir_catalogo():
+    print("\nCatálogo:")
+    print("1 - Camiseta - R$ 50.00")
+    print("2 - Calça - R$ 100.00")
+    print("3 - Tênis - R$ 200.00")
+    print("4 - Boné - R$ 30.00")
+
+def calcular_total(itens_escolhidos):
+    total = 0
+    for item in itens_escolhidos:
+        total += item
+    return total
+
+def aplicar_desconto(total):
+    if total > 200:
+        total = total * 0.9  # desconto de 10%
+    return total
+
+def exibir_resumo(itens_escolhidos, total):
+    print("\nCompra finalizada!")
+    print("Quantidade de itens:", len(itens_escolhidos))
+    print(f"Total a pagar: R$ {total:.2f}")
+
+itens_escolhidos = []
+
+produtos = {
+    1: 50,
+    2: 100,
+    3: 200,
+    4: 30
+}
+
+while True:
+    exibir_catalogo()
+    opcao = int(input("Escolha um produto (0 para finalizar): "))
+
+    if opcao == 0:
+        break
+
+    elif opcao in produtos:
+        itens_escolhidos.append(produtos[opcao])
+        print("Produto adicionado ao carrinho.")
+
+    else:
+        print("Opção inválida.")
+
+total = calcular_total(itens_escolhidos)
+total = aplicar_desconto(total)
+
+exibir_resumo(itens_escolhidos, total)
